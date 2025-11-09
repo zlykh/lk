@@ -1,0 +1,4 @@
+Django==5.2.7
+uwsgi==2.0.31
+psycopg2-binary==2.9.7
+python-dotenv==1.0.0

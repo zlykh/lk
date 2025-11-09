@@ -1,0 +1,3 @@
+CREATE DATABASE myproject;
+CREATE USER myuser WITH PASSWORD 'mypassword';
+GRANT ALL PRIVILEGES ON DATABASE myproject TO myuser;

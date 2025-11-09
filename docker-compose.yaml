@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: docker.io/postgres:15
+    container_name: diagnostika_postgres
+    environment:
+      POSTGRES_DB: diagnostika-plus
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d diagnostika-plus"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  django:
+    build: ./django
+    container_name: diagnostika_django
+    volumes:
+      - ./django:/app
+    environment:
+      - DB_NAME=diagnostika-plus
+      - DB_USER=myuser
+      - DB_PASSWORD=mypassword
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DEBUG=False
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    command: >
+      sh -c "python manage.py migrate &&
+             uwsgi --ini uwsgi.ini"
+
+  apache:
+    build: ./apache
+    container_name: diagnostika_apache
+    ports:
+      - "30080:80"
+      - "30443:443"
+
+    volumes:
+      - ./django/staticfiles:/app/staticfiles:ro
+      - ./django/media:/app/media:ro
+    depends_on:
+      - django
+
+volumes:
+  postgres_data:
