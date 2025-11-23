@@ -1,6 +1,6 @@
 #Зависимости
 
-* Установить docker, docker compose
+* Установить docker: (https://docs.docker.com/engine/install/)
 
 # Предварительная настройка
 
