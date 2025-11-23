@@ -27,8 +27,8 @@ SECRET_KEY = os.environ['DIAGNOSTIKA_SECRET']
 DEBUG = False
 COMPRESS_ENABLED = True
 
-ALLOWED_HOSTS = [u'diagnostika_plus.ru',
-		 u'www.diagnostika_plus.ru']
+ALLOWED_HOSTS = [u'diagnostika-plus.ru',
+		 u'www.diagnostika-plus.ru']
 
 
 # Application definition
