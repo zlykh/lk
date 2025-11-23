@@ -25,10 +25,10 @@ services:
     container_name: diagnostika_django
     volumes:
       - ./django:/app
-      - ./static:/staticfiles
-      - ./media:/media
-      - ./responses:/app/results/responses
-      - ./queries:/app/results/queries
+      - $STATIC_DIR:/staticfiles
+      - $MEDIA_DIR:/media
+      - $RESPONSES_DIR:/app/results/responses
+      - $QUERIES_DIR:/app/results/queries
     env_file:
           - ./.env
     depends_on:
@@ -49,10 +49,10 @@ services:
       - "30443:443"
 
     volumes:
-      - ./static:/app/staticfiles:ro
-      - ./media:/app/media:ro
-      - ./html:/app/html:ro
-      - ./responses:/app/responses:ro
+      - $STATIC_DIR:/app/staticfiles:ro
+      - $MEDIA_DIR:/app/media:ro
+      - $HTML_DIR:/app/html:ro
+      - $RESPONSES_DIR:/app/responses:ro
       - ./apache_logs:/app/logs
     depends_on:
       - django

@@ -11,7 +11,16 @@ DIAGNOSTIKA_DEBUG=False
 DIAGNOSTIKA_SECRET=<секрет для django>
 DIAGNOSTIKA_EMAIL_HOST_PASSWORD=<пароль от почты для отправки писем>
 DIAGNOSTIKA_DB_PASS=<пароль, который будет использоваться БД>
+STATIC_DIR=./static
+MEDIA_DIR=./media
+HTML_DIR=./html
+RESPONSES_DIR=./responses
+QUERIES_DIR=./queries
+LOGS_DIR=./logs
 ```
+
+Скопировать дамп базы данных в postgres/dumb_db/dumpDB
+
 
 ## Настройка почты (при необходимости сменить текущую)
 
