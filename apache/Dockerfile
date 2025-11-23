@@ -6,6 +6,8 @@ RUN apt-get update && apt-get install -y \
 
 # Копирование конфигурации
 COPY diagnostika-plus.conf /usr/local/apache2/conf/extra/diagnostika-plus.conf
+COPY GeoIP.dat /GeoIP.dat
+COPY IpCity.dat /IpCity.dat
 
 
 # Включение virtual hosts

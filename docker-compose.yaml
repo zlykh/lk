@@ -53,7 +53,7 @@ services:
       - $MEDIA_DIR:/app/media:ro
       - $HTML_DIR:/app/html:ro
       - $RESPONSES_DIR:/app/responses:ro
-      - ./apache_logs:/app/logs
+      - $LOGS_DIR:/app/logs
     depends_on:
       - django
     restart: unless-stopped
