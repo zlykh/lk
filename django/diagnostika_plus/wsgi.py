@@ -11,7 +11,10 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'diagnostika_plus.settings')
+if os.environ.get("DIAGNOSTIKA_DEBUG", "False") == "True":
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'diagnostika_plus.settings')
+else:
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'diagnostika_plus.setting_release')
 
 application = get_wsgi_application()
 

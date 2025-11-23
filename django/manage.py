@@ -6,10 +6,11 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    if os.environ.get("DIAGNOSTIKA_DEBUG", "False") == "False":
-        os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'diagnostika_plus.setting_release')
-    else:
+    if os.environ.get("DIAGNOSTIKA_DEBUG", "False") == "True":
         os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'diagnostika_plus.settings')
+    else:
+        os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'diagnostika_plus.setting_release')
+
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
