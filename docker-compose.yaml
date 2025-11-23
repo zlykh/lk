@@ -45,8 +45,8 @@ services:
     build: ./apache
     container_name: diagnostika_apache
     ports:
-      - "30080:80"
-      - "30443:443"
+      - "80:80"
+      - "443:443"
 
     volumes:
       - $STATIC_DIR:/app/staticfiles:ro
