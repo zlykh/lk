@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% load services_extras %}
+
+{% block title %}Диагностика плюс {{ current_city.name }} - {{ object.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ object.name }}</h1>
+    <hr>
+    {{ object.content|safe }}
+{% endblock %}

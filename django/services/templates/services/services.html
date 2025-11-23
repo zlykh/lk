@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Диагностика плюс {{ current_city.name }} - Услуги и цены {% endblock %}
+
+{% block external_scripts %}
+    <script src="https://code.jquery.com/ui/1.12.0/jquery-ui.js" xmlns:i xmlns:i></script>
+{% endblock %}
+{% block scripts %}
+    <script src="/static/js/services.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="services row">
+    <div class="col-sm-5 col-md-4 col-lg-3">
+        <h1>Услуги и цены</h1>
+    </div>
+    <div class="col-sm-7 col-md-8 col-lg-9">
+        <div class="search input-group">
+            <input type="text" id="search_input" class="form-control" placeholder="Поиск по услугам ...">
+
+            <span class="input-group-btn">
+                <button class="btn  btn-success" id="btn_search" type="button">
+                    <span style="color:#fff;margin:-2px 0px 0px 1px" class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                </button>
+            </span>
+        </div>
+    </div>
+
+</div>
+<hr>
+
+<div class="row">
+    <div class="col-sm-5 col-md-4 col-lg-3">
+        <div id="filter_form" class="filters" method="get">
+
+            {% for category in categories %}
+                <div class="filter"  id="category{{ category.id }}" data-value="category_{{ category.id }}">
+                    {% if category.have_subcategories %}
+                        <a data-toggle="collapse" class="subcategories" href="#filter_id{{ forloop.counter }}" aria-expanded="true">
+                           <div class="title">
+                               <label>
+                                   <span class="col-xs-11">{{ category.name }}</span>
+                                   <span class="col-xs-1 pull-right"><b class ="caret"></b></span>
+                               </label>
+                           </div>
+                        </a>
+
+
+                        <div class="content collapse collapsible" id="filter_id{{ forloop.counter }}">
+                        <ul>
+                            {% for subcategory in category.subcategories %}
+                                <li>
+                                    <label for="subcategory{{ category.id }}_{{ subcategory.pk }}">
+                                        <input id="subcategory{{ category.id }}_{{ subcategory.pk }}" name="category"
+                                               type="radio" value="subcategory_{{ category.id }}_{{ subcategory.pk }}">
+                                        {{ subcategory.name }}
+                                    </label>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        </div>
+                    {% else %}
+                        <a href="javascript:void(0);">
+                          <div class="title">
+                               <label>
+                                   <span class="col-xs-11">{{ category.name }}</span>
+                               </label>
+                           </div>
+                        </a>
+                    {% endif %}
+                </div>
+
+            {% endfor %}
+        </div>
+    </div>
+    <br class="visible-xs">
+    <br class="visible-xs">
+
+
+    <a name="services_list"></a>
+    <div class="col-sm-7 col-md-8 col-lg-9" id="services_list">
+        {% include "services/services_list.html" %}
+    </div>
+</div>
+
+
+<!-- Modal Info -->
+<div class="modal fade" id="info_modal" tabindex="-1" role="dialog" aria-labelledby="info service">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="myModalLabel"></h4>
+      </div>
+      <div id="modal-info-body" class="modal-body">
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Закрыть</button>
+        <button type="button" id="info_modal_main_btn" class="btn btn-success">Добавить в корзину</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Info -->
+<div class="modal fade" id="select_service_type" tabindex="-1" role="dialog" aria-labelledby="info service">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Выберите тип анализа</h4>
+      </div>
+      <div id="select_service_type-body" class="modal-body">
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Закрыть</button>
+        <button type="button" id="select_service_type_main_btn" class="btn btn-success">Выбрать</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="visible-xs" id="xs-check"></div>
+
+
+{% endblock %}

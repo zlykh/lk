@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Диагностика плюс {{ current_city.name }} - Расписание врачей {% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/scheduler.js"></script>
+{% endblock %}
+
+{% block content %}
+    <h1>Данный раздел находится в разработке</h1>
+{#    <h1>Расписание врачей</h1>#}
+{#    <hr>#}
+{##}
+{#    <div class="row">#}
+{#        <div class="col-sm-5 col-md-4 col-lg-3">#}
+{#            <div id="filter_form" class="filters">#}
+{#                <!-- specialization filter -->#}
+{#                <div class="filter">#}
+{#                    <a data-toggle="collapse" class="subcategories" href="#filter_spec" aria-expanded="true">#}
+{#                        <div class="title">#}
+{#                            <label>#}
+{#                                <span class="col-xs-11">Специализация</span>#}
+{#                                <span class="col-xs-1 pull-right"><b class ="caret"></b></span>#}
+{#                            </label>#}
+{#                        </div>#}
+{#                    </a>#}
+{#                    <div class="content collapse collapsible" id="filter_spec">#}
+{#                        <ul>#}
+{#                            {% for spec in specializations %}#}
+{#                                <li>#}
+{#                                    <label for="spec_{{ spec.id }}">#}
+{#                                        <input id="spec_{{ spec.id }}" name="specialization"#}
+{#                                               type="radio" value="specialization_{{ spec.id }}">#}
+{#                                        {{ spec.name }}#}
+{#                                    </label>#}
+{#                                </li>#}
+{#                            {% endfor %}#}
+{#                        </ul>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#                <!-- office filter -->#}
+{#                <div class="filter">#}
+{#                    <a data-toggle="collapse" class="subcategories" href="#filter_office" aria-expanded="true">#}
+{#                        <div class="title">#}
+{#                            <label>#}
+{#                                <span class="col-xs-11">Филиал</span>#}
+{#                                <span class="col-xs-1 pull-right"><b class ="caret"></b></span>#}
+{#                            </label>#}
+{#                        </div>#}
+{#                    </a>#}
+{#                    <div class="content collapse collapsible" id="filter_office">#}
+{#                        <ul>#}
+{#                            {% for item in branches %}#}
+{#                                <li>#}
+{#                                    <label for="office_{{ item.id }}">#}
+{#                                        <input id="office_{{ item.id }}" name="office"#}
+{#                                               type="radio" value="office_{{ item.id }}">#}
+{#                                        {{ item.address }}#}
+{#                                    </label>#}
+{#                                </li>#}
+{#                            {% endfor %}#}
+{#                        </ul>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        <br class="visible-xs">#}
+{#        <br class="visible-xs">#}
+{##}
+{#        <div class="col-sm-7 col-md-8 col-lg-9" id="doctors_list">#}
+{#            {% include "doctors/doctors_list.html" %}#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{##}
+{#    <!--  Open scheduler modal  -->#}
+{#    <div class="modal fade" id="modal_scheduler" tabindex="-1" role="dialog" aria-labelledby="info service">#}
+{#        <div class="modal-dialog modal-sm" role="document">#}
+{#            <div class="modal-content">#}
+{#                <div class="modal-header">#}
+{#                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span#}
+{#                            aria-hidden="true">&times;</span></button>#}
+{#                    <h4 class="modal-title" id="modal_scheduler_title"></h4>#}
+{#                </div>#}
+{#                <div id="modal_scheduler_body" class="modal-body">#}
+{##}
+{#                </div>#}
+{#                <div class="modal-footer">#}
+{#                    <button type="button" class="btn  btn-default" data-dismiss="modal">Закрыть</button>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+{% endblock %}

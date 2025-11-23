@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+
+{% load static %}
+{% load services_extras %}
+
+{% block scripts %}
+{% endblock %}
+
+{% block title %}Диагностика плюс {{ current_city.name }} - Юридическая информация{% endblock %}
+
+{% block content %}
+
+<h1 >{{ info.title }}</h1>
+<hr>
+
+<div class="row">
+    <div class="col-sm-12">
+        <p>{{ info.text|safe }}</p>
+    </div>
+</div>
+{% endblock %}

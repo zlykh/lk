@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% comment %}
+    Use this template to response simple text.
+{% endcomment %}
+
+{% load static %}
+
+
+{% block title %}Диагностика плюс {{ current_city.name }} - {{ title }}{% endblock %}
+
+{% block content %}
+{% if heading %}
+    <h1 >{{ heading }}</h1>
+    <hr>
+{% endif %}
+
+<div class="row">
+    <div class="col-sm-12">
+        {{ text|safe }}
+    </div>
+</div>
+{% endblock %}

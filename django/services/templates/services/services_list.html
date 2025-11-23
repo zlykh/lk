@@ -1,0 +1,57 @@
+{% load services_extras %}
+
+    <div class="col-sm-7 col-md-7 hidden-xs">{{ filter_msg }}</div>
+    <div class="col-sm-5 col-md-5">
+         <span class="pull-right" >Сортировать по:
+             <a class="sort-service" href="?{{ sort_url }}">названию
+                 {% if sort_type == 'desc' %}
+                    &#9650;
+                 {% else %}
+                    &#9660;
+                 {% endif %}
+             </a>
+         </span>
+    </div>
+    <hr>
+    <table class="table table-striped">
+        <thead><tr>
+            <th class="hidden-xs">#</th> <th class="col-md-5">Услуга</th> <th class="col-md-2">Стоимость, руб</th>
+            <th class="col-md-2 hidden-xs">Срок</th><th class="col-md-1"></th><th class="col-md-2"></th>
+        </tr> </thead>
+        <tbody>
+             {% for service in services_list %}
+             <tr>
+                 <th class="hidden-xs" scope="row">{{ service.pk }}</th>
+                 <td class="service-table-name col-md-5 col-xs-8">
+                     <span class="hidden-xs">{{ service.name }}</span>
+                     <a class="visible-xs" href="javascript:void(0);" value="{{ service.pk }}" data-toggle="modal" data-target="#info_modal">{{ service.name }}</a>
+                 </td>
+                 <td class="col-md-2 col-xs-3"> {{service.price }} </td>
+                 <td class="col-md-2 hidden-xs"> {{ service.time_to_done }}</td>
+                 <td class="col-md-1 col-xs-1" align="center">
+                     {% if service not in orders_list %}
+                     <a href="javascript:void(0)" title="Добавить в корзину" class="cart_item" data_action="add" id="cart_item{{ service.pk }}">
+                         <span class="glyphicon glyphicon-shopping-cart" aria-hidden="true"></span>
+
+                          <svg width="32px" height="32px" viewBox="0 0 32 32">
+                            <path stroke-dasharray="19.79 19.79" stroke-dashoffset="0" fill="none" stroke="#267191" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" d="M9,17l3.9,3.9c0.1,0.1,0.2,0.1,0.3,0L23,11" style="stroke-dashoffset: 19.79;"></path>
+                         </svg>
+                     </a>
+                     {% else %}
+                     <a href="javascript:void(0)" title="Удалить из корзины" class="cart_item" data_action="remove" id="cart_item{{ service.pk }}">
+                         <span class="glyphicon glyphicon-remove" aria-hidden="true"></span>
+                          <svg width="32px" height="32px" viewBox="0 0 32 32">
+                            <path stroke-dasharray="19.79 19.79" stroke-dashoffset="0" fill="none" stroke="#267191" stroke-width="2" stroke-linecap="square" stroke-miterlimit="10" d="M9,17l3.9,3.9c0.1,0.1,0.2,0.1,0.3,0L23,11" style="stroke-dashoffset: 19.79;"></path>
+                         </svg>
+                     </a>
+                     {% endif %}
+                 </td>
+                 <td class="col-md-2 hidden-xs" align="center">
+                    <button type="button" id="info_item{{ service.pk }}" value="{{ service.pk }}" class="btn btn-default btn-xs" data-toggle="modal" data-target="#info_modal">Филиалы</button>
+                 </td>
+             </tr>
+             {% endfor %}
+        </tbody>
+    </table>
+
+    {% show_paginator services_list %}

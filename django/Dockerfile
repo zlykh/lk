@@ -15,9 +15,8 @@ RUN pip install -r requirements.txt
 # Копирование проекта
 COPY . .
 
-# Создание статических файлов
-#RUN python manage.py collectstatic --noinput
-
 EXPOSE 8000
 
+CMD ["python diagnstika_plus/manage.py migrate"]
+CMD ["python diagnstika_plus/manage.py collectstatic --noinput"]
 CMD ["uwsgi", "--ini", "uwsgi.ini"]

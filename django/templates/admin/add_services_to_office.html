@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static %}
+
+{% block extrahead %}
+    {{ media }}
+    <script type="text/javascript" src="/static/admin/js/vendor/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/static/admin/js/jquery.init.js"></script>
+    <script type="text/javascript" src="{% static 'admin/js/cancel.js' %}"></script>
+{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+    <link rel="stylesheet" type="text/css" href="{% static "css/admin/add_services_to_office.css" %}"/>
+    <link rel="stylesheet" type="text/css" href="{% static "admin/css/forms.css" %}"/>
+{% endblock %}
+
+
+{% block content %}
+    <div id="content-main" class="custom-admin">
+        {% if services and not errors %}
+            <form method="post">{% csrf_token %}
+                <fieldset class="module aligned ">
+                    <div class="form-row field-type aligned">
+                        {{ form }}
+                    </div>
+
+                    <div>
+                        <h2>{{ title_action }}</h2>
+                        <ol>
+                            {% for serivce in services %}
+                                <li>{{ serivce.name }}</li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+
+                </fieldset>
+                <div class="submit-row">
+                    <input type="submit" value="Применить"/>
+                    <a href="#" class="button cancel-link">Отмена</a>
+                </div>
+            </form>
+
+        {% else %}
+            {% if not errors %}
+                <h1>Не выбрано ни одной услуги</h1>
+            {% else %}
+                <h1>Не удалось добавить следующие данные:</h1>
+                <ol>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+            <div class="submit-row">
+                <div>
+                    <a href="#" class="button cancel-link">Вернуться</a>
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+{% endblock %}

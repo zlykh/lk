@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% load services_extras %}
+
+{% block title %}Диагностика плюс {{ current_city.name }} - Новости{% endblock %}
+
+{% block content %}
+    <h1>Новости</h1>
+    <hr>
+    {% for object in newspage_list %}
+        <div class="news-item">
+            <h3><a href="{% url 'news:detail' current_city.slug_name object.slug  %}">{{ object.title }}</a></h3>
+            <div class="news-date"><small>{{ object.created }}</small></div>
+            {{ object.content|truncatechars_html:300|safe }}
+            <br>
+            <a class="btn btn-default btn-sm" href="{% url 'news:detail' current_city.slug_name object.slug  %}" role="button">Читать дальше →</a>
+        </div>
+        {% if not forloop.last or is_paginated %}
+        <hr>
+        {% endif %}
+    {% endfor %}
+    {%if is_paginated %}
+        {% show_paginator page_obj %}
+    {% endif %}
+{% endblock %}

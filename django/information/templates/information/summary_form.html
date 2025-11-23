@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% load bootstrap %}
+{% load static %}
+{% load common_extras %}
+
+{% block title %}Диагностика плюс {{ current_city.name }} - Отправить резюме{% endblock %}
+
+{% block external_scripts %}
+    <link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css" rel="stylesheet" type="text/css"/>
+    <script src="https://code.jquery.com/ui/1.12.0/jquery-ui.js" xmlns:i xmlns:i></script>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/summary.js"></script>
+{% endblock %}
+
+{% block content %}
+
+    <div class="row">
+    <h1>Отправить резюме</h1>
+    <hr />
+        <form class="form-horizontal" role="form" method="post">
+            {% csrf_token %}
+
+            <div>
+                {{ form.vacancy_name|bootstrap_horizontal|col }}
+                {{ form.full_name|bootstrap_horizontal|col }}
+
+
+                {{ form.passport_series|bootstrap_horizontal:"col-sm-4"|col:"col-sm-6"  }}
+                {{ form.passport_number|bootstrap_horizontal|col:"col-sm-offset-1 col-sm-5" }}
+
+                {{ form.address_registration|bootstrap_horizontal|col }}
+                {{ form.address_live    |bootstrap_horizontal|col }}
+
+                {{ form.phone_number|bootstrap_horizontal:"col-sm-4"|col:"col-sm-6" }}
+                {{ form.email|bootstrap_horizontal|col:"col-sm-offset-1 col-sm-5" }}
+
+                {{ form.family_status|bootstrap_horizontal:"col-sm-4"|col:"col-sm-6" }}
+                {{ form.birthday|bootstrap_horizontal:"col-sm-4"|col:"col-sm-offset-1 col-sm-5" }}
+
+                {{ form.it_level|bootstrap_horizontal|col}}
+            </div>
+            <div>
+                <div class="col-xs-12" id="edu_form_set">
+                    <h3>Образование</h3>
+
+                    {{ education_formset.management_form }}
+                    {% for edu_form in education_formset %}
+                        <div class="edu_form well col-xs-12">
+                            {{ edu_form|bootstrap_horizontal}}
+                            <div class="pull-right edu_form_btns">
+                                <button type="button" class="edu_form_delete btn btn-sm">Удалить</button>
+                                <button type="button" class="edu_form_add btn btn-sm btn-success">Добавить</button>
+                            </div>
+                        </div>
+                        <div id="edu_empty_form" style="display:none">
+                                {{ education_formset.empty_form|bootstrap_horizontal }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-xs-12" id="job_form_set">
+                    <h3>Предыдущие места работы</h3>
+
+                    {{ jobs_formset.management_form }}
+                    {% for job_form in jobs_formset %}
+                        <div class="job_form well col-xs-12">
+                            {{ job_form|bootstrap_horizontal}}
+                            <div class="pull-right job_form_btns">
+                                <button type="button" class="job_form_delete btn btn-sm">Удалить</button>
+                                <button type="button" class="job_form_add btn btn-sm btn-success">Добавить</button>
+                            </div>
+                        </div>
+                        <div id="job_empty_form" style="display:none">
+                            {{ jobs_formset.empty_form|bootstrap_horizontal }}
+                        </div>
+                    {% endfor %}
+                </div>
+            
+            </div>
+
+            <div class="col-xs-12">
+                <h3>Медицинская информация</h3>
+                <div class="well col-xs-12">
+                    {{ form.med_record  |bootstrap_horizontal|col }}
+
+                    {{ form.medical_restrictions|bootstrap_horizontal|col }}
+                    {{ form.past_illnesses|bootstrap_horizontal|col }}
+                    {{ form.is_smoke|bootstrap_horizontal|col }}
+                </div>
+            </div>
+
+            <div class="col-xs-12">
+                <h3>Желаемый режим работы</h3>
+                <div class="well col-xs-12">
+                    {{ form.days_of_work  |bootstrap_horizontal:"col-sm-4"|col:"col-sm-6" }}
+
+                    {{ form.hours_in_day|bootstrap_horizontal:"col-sm-4"|col:"col-sm-offset-1 col-sm-5" }}
+
+                    {{ form.salary|bootstrap_horizontal:"col-sm-2"|col }}
+
+                </div>
+            </div>
+
+{#            <div>#}
+                <div class="col-xs-12" id="ref_form_set">
+                    <h3>Воможные рекомендации</h3>
+
+                    {{ ref_formset.management_form }}
+                    {% for ref_form in ref_formset %}
+                        <div class="ref_form well col-xs-12">
+                            {{ ref_form|bootstrap_horizontal}}
+                            <div class="pull-right ref_form_btns">
+                                <button type="button" class="ref_form_delete btn btn-sm">Удалить</button>
+                                <button type="button" class="ref_form_add btn btn-sm btn-success">Добавить</button>
+                            </div>
+                        </div>
+                        <div id="ref_empty_form" style="display:none">
+                            {{ ref_formset.empty_form|bootstrap_horizontal }}
+                        </div>
+                    {% endfor %}
+                </div>
+{#            </div>#}
+
+            <div class="col-xs-12">
+                {{ form.self_description|bootstrap|col }}
+                <div class="pull-right">
+                    {{ form.agreement_flag|bootstrap|col }}
+                </div>
+            </div>
+
+
+            <div>
+                <div class="col-xs-12">
+
+                    <div class="form-group">
+                        <div class="col-sm-10 col-sm-offset-2">
+                            <button type="submit" class="pull-right btn btn-lg btn-success">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+
+{% endblock %}

@@ -1,40 +1,45 @@
-version: '3.8'
-
 services:
   postgres:
-    image: docker.io/postgres:15
+    build: ./postgres
     container_name: diagnostika_postgres
+    env_file:
+      - ./.env
     environment:
-      POSTGRES_DB: diagnostika-plus
-      POSTGRES_USER: myuser
-      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: "diag_db"
+      POSTGRES_USER: "diag_admin"
+      POSTGRES_PASSWORD: ${DIAG_DB_PASSWORD}
+      PGDATA: "/var/lib/postgresql/data/pgdata"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/initdb:/docker-entrypoint-initdb.d
+      - ./postgres/db_data:/var/lib/postgresql/data
+      - ./postgres/dump_db:/dump_db
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U myuser -d diagnostika-plus"]
+      test: ["CMD-SHELL", "pg_isready -U diag_admin -d diag_db"]
       interval: 30s
       timeout: 10s
       retries: 3
+    restart: unless-stopped
 
   django:
     build: ./django
     container_name: diagnostika_django
     volumes:
       - ./django:/app
-    environment:
-      - DB_NAME=diagnostika-plus
-      - DB_USER=myuser
-      - DB_PASSWORD=mypassword
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DEBUG=False
+      - ./static:/staticfiles
+      - ./media:/media
+      - ./responses:/app/results/responses
+      - ./queries:/app/results/queries
+    env_file:
+          - ./.env
     depends_on:
       postgres:
         condition: service_healthy
 
     command: >
       sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
              uwsgi --ini uwsgi.ini"
+    restart: unless-stopped
 
   apache:
     build: ./apache
@@ -44,10 +49,14 @@ services:
       - "30443:443"
 
     volumes:
-      - ./django/staticfiles:/app/staticfiles:ro
-      - ./django/media:/app/media:ro
+      - ./static:/app/staticfiles:ro
+      - ./media:/app/media:ro
+      - ./html:/app/html:ro
+      - ./responses:/app/responses:ro
+      - ./apache_logs:/app/logs
     depends_on:
       - django
+    restart: unless-stopped
 
 volumes:
   postgres_data:

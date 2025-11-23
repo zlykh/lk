@@ -1,1 +1,40 @@
-# diagnostika-plus_docker
+#Зависимости
+
+* Установить docker, docker compose
+
+# Предварительная настройка
+
+Создать файл .env в корне проекта
+
+```bash
+DIAGNOSTIKA_DEBUG=False
+DIAGNOSTIKA_SECRET=<секрет для django>
+DIAGNOSTIKA_EMAIL_HOST_PASSWORD=<пароль от почты для отправки писем>
+DIAGNOSTIKA_DB_PASS=<пароль, который будет использоваться БД>
+```
+
+## Настройка почты (при необходимости сменить текущую)
+
+В django/diagnotstika_plus/setting_release.py найти строчку `# email sending settings` и
+далее ввести параметры почтового ящика.
+Пароль лучше передавать через .env.
+
+
+## Настройка путей для результатов и статических файлов
+
+В файле docker-compose.yaml:
+
+
+
+
+# Запуск
+
+В папке проекта выполнить:
+
+```commandline
+docker compose build 
+docker compose up -d
+```
+
+
+

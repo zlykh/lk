@@ -1,0 +1,12 @@
+{% if meta %}
+    <title>{{ meta.title }}</title>
+    <meta name="description" content="{{ meta.description }}">
+    <meta name="Keywords" content="{{ meta.keys }}">
+{% else %}
+    <title>Медицинский центр "Диагностика плюс {{ city }}"</title>
+    <meta name="description" content="Диагностика плюс - медицинский центр, работающий с 1997 года.
+                                      Только самое качественное оборудование для анализов, квалифицированные врачи,
+                                      онлайн выдача результатов.">
+    <meta name="Keywords" content="сдача анализов, анализы, мрт, кт, узи, эко, консультация врача, гинеколог, уролог,
+                                     офтальмолог">
+{% endif %}
